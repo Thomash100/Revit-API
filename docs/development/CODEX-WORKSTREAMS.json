@@ -1,0 +1,65 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Thomash100/Global/main/docs/development/CODEX-PROJECTS.schema.json",
+  "schemaVersion": 1,
+  "registryVersion": "1.0.0",
+  "generatedAt": "2026-08-15T14:00:00+02:00",
+  "identityStandard": "global.development.identity@1.0.0",
+  "sourcePolicy": {
+    "scope": "project-local",
+    "localRepository": "Thomash100/Revit-API",
+    "globalRegistry": "https://github.com/Thomash100/Global/blob/main/docs/development/CODEX-PROJECTS.json",
+    "localStateWins": true,
+    "historyRewriteAllowed": false
+  },
+  "statusValues": [
+    "PLANNED",
+    "ACTIVE",
+    "TECHNICALLY_COMPLETE",
+    "MANUAL_REVIEW_REQUIRED",
+    "BLOCKED",
+    "READY_FOR_NEXT",
+    "INTEGRATED",
+    "RELEASED",
+    "SUPERSEDED"
+  ],
+  "projects": [
+    {
+      "projectCode": "RAPI",
+      "projectName": "Revit API",
+      "repositories": [
+        {
+          "repository": "Thomash100/Revit-API",
+          "role": "primary-core",
+          "defaultBranch": "main",
+          "status": "ACTIVE",
+          "note": null
+        }
+      ],
+      "workstreams": [
+        {
+          "workstreamId": "RAPI-CORE",
+          "workstreamName": "Revit-Datenverträge und WriteBack",
+          "chatTitle": "RAPI-CORE – Revit API – Datenverträge und WriteBack",
+          "repository": "Thomash100/Revit-API",
+          "identityState": "LEGACY_UNPHASED",
+          "phasePolicy": "legacy-gaps",
+          "currentPhase": null,
+          "lastCompletedPhase": null,
+          "nextPlannedPhase": null,
+          "status": "BLOCKED",
+          "branch": "main",
+          "pullRequest": null,
+          "manualGate": null,
+          "phases": [],
+          "historicalIds": [
+            "v0.1.1"
+          ],
+          "legacyReferences": [
+            "Issues #1-#2"
+          ],
+          "blockedReason": "Erste kanonische Phase muss vor dem nächsten Auftrag reserviert werden."
+        }
+      ]
+    }
+  ]
+}
