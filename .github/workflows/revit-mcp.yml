@@ -1,0 +1,50 @@
+name: revit-mcp
+
+on:
+  push:
+    paths:
+      - "mcp/**"
+      - ".github/workflows/revit-mcp.yml"
+  pull_request:
+    paths:
+      - "mcp/**"
+      - ".github/workflows/revit-mcp.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Add-in bauen (Revit 2024, .NET Framework 4.8)
+        run: dotnet build mcp/RevitMcp.Bridge/RevitMcp.Bridge.csproj -c Release
+
+      - name: MCP-Server testen und buendeln
+        working-directory: mcp/server
+        run: |
+          npm ci
+          npm test
+          npm run bundle
+
+      - name: Installationspaket zusammenstellen
+        run: |
+          pkg=artifacts/RevitMcp-2024
+          mkdir -p "$pkg/addin" "$pkg/server"
+          cp mcp/RevitMcp.Bridge/bin/Release/net48/{RevitMcp.Bridge.dll,RevitMcp.Bridge.pdb,Newtonsoft.Json.dll,RevitMcp.config.json} "$pkg/addin/"
+          cp mcp/server/dist/revit-mcp-server.mjs "$pkg/server/"
+          cp mcp/scripts/install-revit2024.ps1 mcp/scripts/uninstall-revit2024.ps1 "$pkg/"
+          cp mcp/README.md "$pkg/LIESMICH.md"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RevitMcp-2024
+          path: artifacts/RevitMcp-2024

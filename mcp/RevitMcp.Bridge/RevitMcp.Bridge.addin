@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>Revit MCP Bridge</Name>
+    <!-- Wird vom Installationsskript auf den tatsaechlichen Pfad gesetzt. -->
+    <Assembly>RevitMcp\RevitMcp.Bridge.dll</Assembly>
+    <AddInId>6E1B0B7A-3C2F-4F1C-9B7E-5A2D4C8E9F10</AddInId>
+    <FullClassName>RevitMcp.Bridge.App</FullClassName>
+    <VendorId>THOMASH100</VendorId>
+    <VendorDescription>Revit MCP Bridge fuer Claude</VendorDescription>
+  </AddIn>
+</RevitAddIns>
