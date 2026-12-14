@@ -1,0 +1,5 @@
+{
+  "port": 48884,
+  "allowWrites": false,
+  "requestTimeoutSeconds": 60
+}

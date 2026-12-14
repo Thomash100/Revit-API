@@ -4,6 +4,8 @@ Reine Schnittstellenbibliothek fuer den Revit-/BIM-Datenaustausch.
 
 Dieses Repository enthaelt nur Contracts, DTOs, JSON-Serialisierung, Validation-Modelle, Coordination-Modelle und den WriteBack-Vertrag. Revit-Add-in-Code, Ribbon, Commands und App-Module gehoeren in `Thomash100/Revit-TGA-Platform`.
 
+Ausnahme: Unter `mcp/` liegt ein eigenstaendiger MCP-Zugang fuer Revit 2024 (Add-in-Bridge plus MCP-Server), mit dem Claude direkt auf ein laufendes Revit zugreifen kann. Er ist von der Contracts-Solution getrennt und referenziert sie nicht. Installation: [mcp/README.md](mcp/README.md).
+
 TGA bleibt als bestehender Vertrag kompatibel. Die generische BIM-Schicht bereitet zusaetzliche Fachdisziplinen wie Architektur, Tragwerk, Elektro, MSR, Brandschutz und Landschaftsplanung vor.
 
 ## Inhalt
